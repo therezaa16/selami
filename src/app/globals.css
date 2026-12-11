@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Warna SELAMI: bisa dipakai sebagai kelas, misalnya bg-laut, text-koral */
+/* Warna SELAMI: dipakai sebagai kelas, misalnya bg-laut, text-koral */
 @theme {
   --color-laut-muda: #7dd3fc;
   --color-laut: #0ea5e9;
@@ -16,7 +16,48 @@
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--color-palung);
   color: var(--color-buih);
+}
+
+/* Gelembung yang naik perlahan */
+@keyframes naik {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-110vh) scale(1.3);
+    opacity: 0;
+  }
+}
+
+.gelembung {
+  position: absolute;
+  bottom: -24px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 30% 30%, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.08) 70%);
+  border: 1px solid rgb(255 255 255 / 0.25);
+  animation-name: naik;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  pointer-events: none;
+}
+
+/* Hormati pengguna yang memilih mengurangi animasi */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .gelembung {
+    display: none;
+  }
 }
