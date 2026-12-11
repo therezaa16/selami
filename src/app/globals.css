@@ -1,26 +1,22 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Warna SELAMI: bisa dipakai sebagai kelas, misalnya bg-laut, text-koral */
+@theme {
+  --color-laut-muda: #7dd3fc;
+  --color-laut: #0ea5e9;
+  --color-senja: #0369a1;
+  --color-malam: #0c2d48;
+  --color-palung: #020617;
+  --color-koral: #fb7185;
+  --color-buih: #e0f2fe;
 }
 
+/* Font dari next/font dipakai sebagai font utama */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-palung);
+  color: var(--color-buih);
 }
