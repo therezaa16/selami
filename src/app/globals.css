@@ -61,3 +61,63 @@ body {
     display: none;
   }
 }
+
+/* Ikan yang berenang melintasi layar saat menyelam */
+@keyframes berenang-kanan {
+  from {
+    transform: translateX(-20vw);
+  }
+  to {
+    transform: translateX(120vw);
+  }
+}
+
+@keyframes berenang-kiri {
+  from {
+    transform: translateX(120vw);
+  }
+  to {
+    transform: translateX(-20vw);
+  }
+}
+
+.ikan {
+  position: absolute;
+  left: 0;
+  pointer-events: none;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Kepala ikan di kiri gambar, jadi ikan yang berenang ke kanan dibalik */
+.ikan-kanan {
+  animation-name: berenang-kanan;
+  scale: -1 1;
+}
+
+.ikan-kiri {
+  animation-name: berenang-kiri;
+}
+
+/* Cahaya bioluminesensi yang berkedip di zona dalam */
+@keyframes kedip {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.kedip {
+  animation: kedip 3.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ikan,
+  .kedip {
+    animation: none;
+    display: none;
+  }
+}
