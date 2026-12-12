@@ -2,6 +2,8 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { Card } from "@/components/ui/Card";
 import LogoutButton from "@/components/auth/LogoutButton";
+import ProfilForm from "@/components/profil/ProfilForm";
+import HapusData from "@/components/profil/HapusData";
 
 export const metadata = { title: "Profil — SELAMI" };
 
@@ -18,25 +20,28 @@ export default async function ProfilPage() {
     .eq("id", user.id)
     .single();
 
+  const nama = profile?.display_name ?? "Penyelam";
+
   return (
     <div className="space-y-6">
-      <p className="text-sm font-bold tracking-[0.3em] text-laut-muda">PROFIL</p>
-      <h1 className="text-3xl font-bold">{profile?.display_name ?? "Penyelam"}</h1>
+      <div className="space-y-1">
+        <p className="text-sm font-bold tracking-[0.3em] text-laut-muda">PROFIL</p>
+        <h1 className="text-3xl font-bold">{nama}</h1>
+        <p className="text-buih/70">{user.email}</p>
+      </div>
 
-      <Card className="space-y-2">
-        <p className="text-sm text-buih/60">Email</p>
-        <p className="font-medium">{user.email}</p>
-        <p className="pt-2 text-sm text-buih/60">Target fokus harian</p>
-        <p className="font-medium">{profile?.daily_goal_minutes ?? 120} menit</p>
-      </Card>
+      <ProfilForm userId={user.id} namaAwal={nama} targetAwal={profile?.daily_goal_minutes ?? 120} />
 
       <Card id="bantuan" className="scroll-mt-6 space-y-2">
         <p className="font-semibold">SELAMI bukan alat diagnosis</p>
         <p className="text-sm text-buih/70">
-          SELAMI membantu membangun kebiasaan fokus dan mengenali stres. Jika kamu merasa
-          tertekan berkepanjangan, bicarakan dengan orang yang kamu percaya atau tenaga profesional.
+          SELAMI membantu membangun kebiasaan fokus dan mengenali stres. Jika kamu merasa tertekan
+          berkepanjangan, sulit tidur, atau kehilangan minat pada hal-hal yang biasa kamu sukai,
+          bicarakan dengan orang yang kamu percaya, konselor kampus atau sekolah, atau tenaga profesional.
         </p>
       </Card>
+
+      <HapusData userId={user.id} />
 
       <LogoutButton />
     </div>

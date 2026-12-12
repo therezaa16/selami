@@ -1,6 +1,14 @@
 import Link from "next/link";
-import { ArrowRight, ChartLine, Gauge, ShieldCheck, Waves, Wind } from "lucide-react";
+import {
+  ArrowRight,
+  ChartLine,
+  Gauge,
+  ShieldCheck,
+  Waves,
+  Wind,
+} from "lucide-react";
 import Bubbles from "@/components/laut/Bubbles";
+import HeroPreview from "@/components/laut/HeroPreview";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 
@@ -31,9 +39,21 @@ const FITUR = [
 ];
 
 const LANGKAH = [
-  { no: "1", judul: "Cek oksigen", isi: "Catat mood dan stresmu sebelum mulai." },
-  { no: "2", judul: "Menyelam", isi: "Fokus pada satu pekerjaan sampai waktu habis." },
-  { no: "3", judul: "Naik dan bernapas", isi: "Lihat perubahan stresmu, lalu tarik napas dalam." },
+  {
+    no: "1",
+    judul: "Cek oksigen",
+    isi: "Catat mood dan stresmu sebelum mulai.",
+  },
+  {
+    no: "2",
+    judul: "Menyelam",
+    isi: "Fokus pada satu pekerjaan sampai waktu habis.",
+  },
+  {
+    no: "3",
+    judul: "Naik dan bernapas",
+    isi: "Lihat perubahan stresmu, lalu tarik napas dalam.",
+  },
 ];
 
 function PenandaKedalaman({ meter }: { meter: string }) {
@@ -54,7 +74,11 @@ export default function Home() {
           <Link href="/" className="text-lg font-extrabold tracking-[0.3em]">
             SELAMI
           </Link>
-          <ButtonLink href="/login" varian="kedua" className="min-h-10 px-4 text-sm">
+          <ButtonLink
+            href="/login"
+            varian="kedua"
+            className="min-h-10 px-4 text-sm"
+          >
             Masuk
           </ButtonLink>
         </div>
@@ -67,23 +91,26 @@ export default function Home() {
           aria-hidden
           className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[48rem] -translate-x-1/2 rounded-full bg-laut-muda/30 blur-3xl"
         />
-        <div className="relative mx-auto w-full max-w-5xl px-5 pt-20">
-          <PenandaKedalaman meter="0 M · PERMUKAAN" />
-          <h1 className="max-w-2xl text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
-            Selami fokusmu, jaga napasmu.
-          </h1>
-          <p className="mt-5 max-w-xl text-lg text-buih/85">
-            SELAMI mengubah setiap sesi fokus menjadi penyelaman ke laut dalam, sekaligus membantumu
-            mengenali stres sebelum menumpuk.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="/daftar">
-              Mulai Menyelam <ArrowRight size={18} aria-hidden />
-            </ButtonLink>
-            <ButtonLink href="#fitur" varian="kedua">
-              Lihat cara kerjanya
-            </ButtonLink>
+        <div className="relative mx-auto grid w-full max-w-5xl items-center gap-12 px-5 pt-20 lg:grid-cols-[1fr_auto]">
+          <div>
+            <PenandaKedalaman meter="0 M · PERMUKAAN" />
+            <h1 className="max-w-2xl text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
+              Selami fokusmu, jaga napasmu.
+            </h1>
+            <p className="mt-5 max-w-xl text-lg text-buih/85">
+              SELAMI mengubah setiap sesi fokus menjadi penyelaman ke laut
+              dalam, sekaligus membantumu mengenali stres sebelum menumpuk.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href="/daftar">
+                Mulai Menyelam <ArrowRight size={18} aria-hidden />
+              </ButtonLink>
+              <ButtonLink href="#fitur" varian="kedua">
+                Lihat cara kerjanya
+              </ButtonLink>
+            </div>
           </div>
+          <HeroPreview />
         </div>
       </section>
 
@@ -97,19 +124,26 @@ export default function Home() {
           <Card>
             <p className="text-5xl font-extrabold text-laut-muda">1 dari 3</p>
             <p className="mt-2 text-buih/80">
-              remaja Indonesia usia 10–17 tahun mengalami masalah kesehatan mental dalam 12 bulan terakhir.
+              remaja Indonesia usia 10–17 tahun mengalami masalah kesehatan
+              mental dalam 12 bulan terakhir.
             </p>
           </Card>
           <Card>
             <p className="text-5xl font-extrabold text-koral">2,6%</p>
             <p className="mt-2 text-buih/80">
-              dari mereka yang menggunakan layanan kesehatan mental atau konseling.
+              dari mereka yang menggunakan layanan kesehatan mental atau
+              konseling.
             </p>
           </Card>
         </div>
         <p className="mt-4 text-sm text-buih/60">
           Sumber:{" "}
-          <a href={SUMBER_INAMHS} target="_blank" rel="noopener noreferrer" className="underline hover:text-buih">
+          <a
+            href={SUMBER_INAMHS}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-buih"
+          >
             Survei I-NAMHS 2022 (UGM)
           </a>
         </p>
@@ -118,10 +152,15 @@ export default function Home() {
       {/* Fitur: zona tengah malam */}
       <section id="fitur" className="mx-auto max-w-5xl scroll-mt-10 px-5 py-20">
         <PenandaKedalaman meter="1.000 M · ZONA TENGAH MALAM" />
-        <h2 className="max-w-2xl text-3xl font-bold sm:text-4xl">Empat alat untuk menyelam lebih dalam.</h2>
+        <h2 className="max-w-2xl text-3xl font-bold sm:text-4xl">
+          Empat alat untuk menyelam lebih dalam.
+        </h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {FITUR.map(({ ikon: Ikon, judul, isi }) => (
-            <Card key={judul} className="transition hover:-translate-y-1 hover:border-laut-muda/40">
+            <Card
+              key={judul}
+              className="transition hover:-translate-y-1 hover:border-laut-muda/40"
+            >
               <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-laut/20 text-laut-muda">
                 <Ikon size={22} aria-hidden />
               </span>
@@ -150,9 +189,12 @@ export default function Home() {
       <section className="relative overflow-hidden px-5 py-24">
         <div className="mx-auto max-w-3xl text-center">
           <PenandaKedalaman meter="4.000 M · PALUNG" />
-          <h2 className="text-3xl font-bold sm:text-4xl">Siap menyelam lebih dalam?</h2>
+          <h2 className="text-3xl font-bold sm:text-4xl">
+            Siap menyelam lebih dalam?
+          </h2>
           <p className="mx-auto mt-4 max-w-xl text-buih/75">
-            Mendukung SDG 3: Good Health and Well-being. Gratis dan bisa dipakai langsung dari browser HP.
+            Mendukung SDG 3: Good Health and Well-being. Gratis dan bisa dipakai
+            langsung dari browser HP.
           </p>
           <div className="mt-8 flex justify-center">
             <ButtonLink href="/daftar">
@@ -166,7 +208,8 @@ export default function Home() {
         <div className="mx-auto flex max-w-5xl flex-col gap-3 text-sm text-buih/60 sm:flex-row sm:items-start sm:justify-between">
           <p className="flex max-w-xl gap-2">
             <ShieldCheck size={18} className="mt-0.5 shrink-0" aria-hidden />
-            SELAMI bukan alat diagnosis. Data mood dan stresmu hanya bisa dilihat olehmu sendiri.
+            SELAMI bukan alat diagnosis. Data mood dan stresmu hanya bisa
+            dilihat olehmu sendiri.
           </p>
           <p>© 2026 SELAMI</p>
         </div>
