@@ -30,7 +30,7 @@ export default async function ProfilPage() {
         <p className="font-medium">{profile?.daily_goal_minutes ?? 120} menit</p>
       </Card>
 
-      <Card className="space-y-2">
+      <Card id="bantuan" className="scroll-mt-6 space-y-2">
         <p className="font-semibold">SELAMI bukan alat diagnosis</p>
         <p className="text-sm text-buih/70">
           SELAMI membantu membangun kebiasaan fokus dan mengenali stres. Jika kamu merasa
