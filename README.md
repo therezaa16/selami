@@ -10,8 +10,8 @@
 
 | Akun demo | |
 | --- | --- |
-| Email | _(isi email akun demo)_ |
-| Kata sandi | _(isi kata sandi akun demo)_ |
+| Email | demo.selami@gmail.com |
+| Kata sandi | Eliza novita098 |
 
 ---
 
